@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Koala Bear</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fffaf5;
+  color: #444;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  display: none;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 30px;
+}
+
+.active {
+  display: flex;
+}
+
+button {
+  padding: 12px 25px;
+  border-radius: 20px;
+  border: none;
+  background: #f5b7b7;
+  color: white;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+img {
+  width: 80%;
+  max-width: 320px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+/* TEXT ANIMATION */
+.line {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.8s ease;
+  margin: 6px 0;
+}
+
+.line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEART */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: pink;
+  font-size: 12px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="palagi.mp3" loop></audio>
+
+<!-- OPEN -->
+<section id="open" class="active">
+  <h2>For koala bear…</h2>
+  <p class="line">I didn’t expect someone this far…</p>
+  <p class="line">to feel this close.</p>
+  <button onclick="start()">open this</button>
+</section>
+
+<!-- FLOWER -->
+<section id="flower">
+  <p class="line">If you’re holding flowers right now…</p>
+  <p class="line">then this is part of it.</p>
+  <p class="line">Something small I wanted to give you…</p>
+  <p class="line">not just to hold…</p>
+  <p class="line">but to remember this moment.</p>
+  <button onclick="next()">next</button>
+</section>
+
+<!-- SLIDES -->
+<section id="slide">
+  <img id="img" src="foto1.jpg">
+  <p id="text" class="line"></p>
+  <button onclick="nextSlide()">next</button>
+</section>
+
+<!-- MESSAGE -->
+<section id="msg">
+  <p class="line">I don’t really know what to call this…</p>
+  <p class="line">but I know it’s something I don’t want to lose.</p>
+  <p class="line">You always teach me to be better…</p>
+  <p class="line">even when you don’t realize it.</p>
+  <p class="line">From correcting my English…</p>
+  <p class="line">to telling me not to eat messy.</p>
+  <p class="line">And somehow… I listen.</p>
+  <p class="line">I still remember your random sounds…</p>
+  <p class="line">when we watch Naruto together.</p>
+  <p class="line">And that moment I messed up…</p>
+  <p class="line">I didn’t want to do that again.</p>
+  <p class="line">So I’m trying… in my own way.</p>
+  <button onclick="next()">next</button>
+</section>
+
+<!-- END -->
+<section id="end">
+  <p class="line">I’m really glad I met you, Precllya Flores.</p>
+  <p class="line">koala bear.</p>
+  <button onclick="next()">one more thing…</button>
+</section>
+
+<!-- SECRET -->
+<section id="secret">
+  <p class="line">If you made it this far…</p>
+  <p class="line">maybe this means something…</p>
+  <p class="line">even just a little.</p>
+  <p class="line">You make me want to do things like this.</p>
+  <p class="line">Let’s keep this… for a little longer.</p>
+</section>
+
+<script>
+let sections = ["open","flower","slide","msg","end","secret"];
+let current = 0;
+
+function show(i){
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(sections[i]).classList.add("active");
+  animateText();
+}
+
+function start(){
+  document.getElementById("music").play();
+  current = 1;
+  show(current);
+}
+
+function next(){
+  current++;
+  show(current);
+}
+
+/* SLIDES */
+let slides = [
+["foto1.jpg","It started from something simple… just two strangers on HelloTalk."],
+["foto2.jpg","No expectations… just conversations that stayed."],
+["foto3.jpg","Then it became a habit… talking every day."],
+["foto4.jpg","Calls that never feel enough."],
+["foto5.jpg","I even copy you… whatsoever."],
+["foto6.jpg","You became part of my everyday."]
+];
+
+let index = 0;
+
+function nextSlide(){
+  index++;
+  if(index < slides.length){
+    document.getElementById("img").src = slides[index][0];
+    document.getElementById("text").innerText = slides[index][1];
+    animateSingle("text");
+  } else {
+    next();
+  }
+}
+
+document.getElementById("text").innerText = slides[0][1];
+
+/* ANIMATION */
+function animateText(){
+  let lines = document.querySelectorAll(".active .line");
+  let delay = 0;
+  lines.forEach(line => {
+    line.classList.remove("show");
+    setTimeout(()=>{
+      line.classList.add("show");
+    }, delay);
+    delay += 600;
+  });
+}
+
+function animateSingle(id){
+  let el = document.getElementById(id);
+  el.classList.remove("show");
+  setTimeout(()=> el.classList.add("show"), 100);
+}
+
+/* HEART */
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (3+Math.random()*5)+"s";
+  heart.innerHTML = "❤";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+},500);
+
+/* INIT */
+animateText();
+</script>
+
+</body>
+</html>a voice room without replying to you.",
+"I knew I messed up… and I didn’t want to make you feel that way again.",
+"So I’m trying… in my own way.",
+"Some days we joke around… some days we talk about life… and both matter the same.",
+"I don’t know where this is going… but I know I like where it is right now.",
+"Maybe we’re still figuring things out… but I wouldn’t mind… if we grow up together."
+];
+
+/* LITTLE */
+let littleLines = [
+"your voice…",
+"your random ‘whatsoever’…",
+"your laugh…",
+"your Naruto reactions…",
+"the way you make simple moments feel different…"
+];
+
+function typeText(lines, elementId){
+  let i = 0;
+  let j = 0;
+  let currentText = "";
+  let element = document.getElementById(elementId);
+  element.innerHTML = "";
+
+  function typing(){
+    if(i < lines.length){
+      if(j < lines[i].length){
+        currentText += lines[i][j];
+        element.innerHTML = currentText;
+        j++;
+        setTimeout(typing, 30);
+      } else {
+        currentText += "<br><br>";
+        element.innerHTML = currentText;
+        i++;
+        j = 0;
+        setTimeout(typing, 500);
+      }
+    }
+  }
+  typing();
+}
+
+/* HEART */
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (3+Math.random()*5)+"s";
+  heart.innerHTML = "❤";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+},500);
+</script>
+
+</body>
+</html> 0;
+
+    lines.forEach(line=>{
+      if(line.classList.contains('pause')) delay += 800;
+      if(line.classList.contains('climax')) delay += 1200;
+      if(line.classList.contains('final')) delay += 1500;
+
+      setTimeout(()=>{
+        line.classList.add('show');
+      }, delay);
+
+      delay += 1200;
+    });
+  }
+});
+</script>
+
+</body>
+</html>
